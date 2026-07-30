@@ -87,7 +87,7 @@ def main_agent(agent, query):
   given keep: Default Resume: Python Developer
   user details: {query}"""
 
- final_prompt = prompt + detailed_prompt + user_details
+  final_prompt = prompt + detailed_prompt + user_details
 
   #CODE GENERATION
   response = agent.invoke({'messages':[{'role':'user',
