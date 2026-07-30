@@ -1,4 +1,4 @@
-#=========LOAD MODULES==================
+#=====Load Modules=======
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
 import langchain
@@ -12,17 +12,15 @@ from PIL import Image
 import pandas as pd
 import numpy as np
 
-# to sho web-app: complete page layout 
+# To Show web-app: complete page layout
 st.set_page_config(layout="wide")
 
-#to give title
+# To give Title
 st.title("AI RESUME GENERATOR")
 
-st.write ("""this app helps user to build customized Professional Resume with latest job apply links""")
-
+st.write("""This app helps user to build customized Proffesional Resume with latest job apply links""")
+         
 st.image("bg.png")
-
-
 
 
 # STEP 3: API KEYS
@@ -30,30 +28,33 @@ GOOGLE_API_KEY="AQ.Ab8RN6INhRTUGknLMQTCzZSHCFZnL2khgQFKcgaCZwEhuDeudw"
 GROQ_API_KEY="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"
 TAVILY_API_KEY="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"
 print("Done")
-#MODEL
-model = ChatGoogleGenerativeAI(
+
+
+model= ChatGoogleGenerativeAI(
     model = 'gemini-3.5-flash-lite',
-    google_api_key =GOOGLE_API_KEY
+    google_api_key = GOOGLE_API_KEY
 )
+
 # response = model.invoke("Hello Buddy!")
 # response.content[-1]['text']
-#CLIENT
-def search_latest_news_jobs(query):
-  """This function helps to fetch latest
-  news or job related article using
-  tavily"""
 
-  client = TavilyClient(
-      api_key = TAVILY_API_KEY)
+def search_latest_news_jobs(query):
+  """this function helps to fetch latest
+  news or job related article using
+  tavily """
+
+  client=TavilyClient(
+      api_key= TAVILY_API_KEY)
   response = client.search(query)
   return response
-#Agent Creation
+
+# Agent Creation
 agent = create_agent(
-    model = model,
-    tools = [search_latest_news_jobs]
-)
+model=model,
+tools=[search_latest_news_jobs])
+
 # agent
-#PROMPT
+
 def main_agent(agent, query):
   """This is main agent or leader agent
   orchestrate sub agents"""
@@ -96,38 +97,35 @@ def main_agent(agent, query):
 
   return code
 
-
-#MAIN_AGENT
 # code = main_agent(agent, "ALAN TURING, GEN AI EXPERT")
 # from IPython import display as DISPLAY
 # DISPLAY.HTML(code)
 
-#GET JOBS
-
+# Fetch Latest Domain related Jobs Using Tavily
 def get_jobs(
         agent,
         Location="Noida,Delhi",
         Profile="Data Analysts, AI Engineer"):
 
-  Location = "Noida,Delhi"
-  Profile = "Data Analysts, AI Engineer"
+    Location = "Noida,Delhi"
+    Profile = "Data Analysts, AI Engineer"
 
-  prompt = f"""Based on user given Job profile,
-  fetch latest jobs or job apply article
-  using Naukri, Linkedin, Indeed, or all popular
-  Job apply platforms, Show Results with
-  JOB PROFILE NAME, LOCATION, SALARY, COMPANY NAME,
-  SHOW jobs only related to given
-  {Location} and {Profile}. Output must be in
-  professional HTML Naukri theme cards with Dynamic Design,
-  Show atleast Top 10-20 results with direct apply link"""
+    prompt = f"""Based on user given Job profile,
+fetch latest jobs or job apply article
+using Naukri, Linkedin, Indeed, or all popular
+Job apply platforms, Show Results with
+JOB PROFILE NAME, LOCATION, SALARY, COMPANY NAME,
+SHOW jobs only related to given
+{Location} and {Profile}. Output must be in
+Professional HTML Naukri theme cards with Dynamic Design,
+Show atleast Top 10-20 results with direct apply link"""
 
-  response = agent.invoke({
-        'messages': [{'role': 'user',
+    response = agent.invoke({'messages': [{'role': 'user',
                 'content': prompt}]})
-  code = response['messages'][-1].content[-1]['text']
 
-  return code
-            
-#code = get_jobs(agent)
-#DISPLAY.HTML(code)
+    code = response['messages'][-1].content[-1]['text']
+
+    return code
+
+# code = get_jobs(agent)
+# DISPLAY.HTML(code)
