@@ -12,6 +12,20 @@ import time
 from PIL import Image
 import pandas as pd
 import numpy as np
+
+# to sho web-app: complete page layout 
+st.set_page_config(layout="wide")
+
+#to give title
+st.title("AI RESUME GENERATOR")
+
+st.write ("""this app helps user to build customized Professional Resume with latest job apply links""")
+
+st.image("bg.png")
+
+
+
+
 # STEP 3: API KEYS
 GOOGLE_API_KEY="AQ.Ab8RN6INhRTUGknLMQTCzZSHCFZnL2khgQFKcgaCZwEhuDeudw"
 GROQ_API_KEY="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"
@@ -22,8 +36,8 @@ model = ChatGoogleGenerativeAI(
     model = 'gemini-3.5-flash-lite',
     google_api_key =GOOGLE_API_KEY
 )
-response = model.invoke("Hello Buddy!")
-response.content[-1]['text']
+# response = model.invoke("Hello Buddy!")
+# response.content[-1]['text']
 #CLIENT
 def search_latest_news_jobs(query):
   """This function helps to fetch latest
@@ -39,7 +53,7 @@ agent = create_agent(
     model = model,
     tools = [search_latest_news_jobs]
 )
-agent
+# agent
 #PROMPT
 def main_agent(agent, query):
   """This is main agent or leader agent
@@ -85,9 +99,9 @@ def main_agent(agent, query):
 
 
 #MAIN_AGENT
-code = main_agent(agent, "ALAN TURING, GEN AI EXPERT")
-from IPython import display as DISPLAY
-DISPLAY.HTML(code)
+# code = main_agent(agent, "ALAN TURING, GEN AI EXPERT")
+# from IPython import display as DISPLAY
+# DISPLAY.HTML(code)
 
 #GET JOBS
 
@@ -115,4 +129,6 @@ def get_jobs(
   code = response['messages'][-1].content[-1]['text']
 
   return code
-
+            
+#code = get_jobs(agent)
+#DISPLAY.HTML(code)
