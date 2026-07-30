@@ -1,0 +1,10 @@
+langchain
+langchain-google-genai
+langchain-groq
+tavily-python
+pytesseract
+streamiit
+pandas
+numpy
+matplotlib
+seaborn
