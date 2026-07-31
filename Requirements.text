@@ -3,7 +3,7 @@ langchain-google-genai
 langchain-groq
 tavily-python
 pytesseract
-streamiit
+streamlit
 pandas
 numpy
 matplotlib
