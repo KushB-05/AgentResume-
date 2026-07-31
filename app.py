@@ -1,4 +1,4 @@
-#=====Load Modules=======
+#=====Load Modules======
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
 import langchain
@@ -22,18 +22,39 @@ st.write("""This app helps user to build customized Proffesional Resume with lat
          
 st.image("bg.png")
 
+st.sidebar.title("Fill Important Details")
+st.sidebar.image("bg.png")
 
-# STEP 3: API KEYS
-GOOGLE_API_KEY="AQ.Ab8RN6INhRTUGknLMQTCzZSHCFZnL2khgQFKcgaCZwEhuDeudw"
-GROQ_API_KEY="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"
-TAVILY_API_KEY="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"
+#========= API KEY ==========
+GOOGLE_API_KEY=st.sidebar.text_input("Gemini-api",type="password")
+GROQ_API_KEY=st.sidebar.text_input("Groq-api",type="password")
+TAVILY_API_KEY=st.sidebar.text_input("Tavily-api",type="password")
 print("Done")
-
-
-model= ChatGoogleGenerativeAI(
+all_API=[GOOGLE_API_KEY,GROQ_API_KEY,TAVILY_API_KEY]
+if not all(all_API):
+         st.error("MUST GIVE API KEYS")
+         st.stop()
+elif all(all_API):
+         st.success("API KEYS LOADED SUCCESSFULLY")
+         model= ChatGoogleGenerativeAI(
     model = 'gemini-3.5-flash-lite',
     google_api_key = GOOGLE_API_KEY
 )
+else:
+         st.info("PASS ALL API-KEYS")
+
+# MULTISELECT OPTION
+options= ["DELHI","MUMBAI","BANGLORE","GURUGRAM"]
+location= st.sidebar.multiselect("Select Location", options = options)
+profile_op = ["DATA ANALYSTS","AI ENGINEER","GEN AI DEVELOPER","FULL-STACK DEV","DATA SCIENTIST"]
+profile= st.sidebar.multiselect("Select Job profile",
+                                options=profile_op)
+
+#===== GET USER INFO=========
+st.markdown("""### GET USER INFO""")
+user_info = st.text_area("Write your resume Description :""")
+
+
 
 # response = model.invoke("Hello Buddy!")
 # response.content[-1]['text']
@@ -129,3 +150,11 @@ Show atleast Top 10-20 results with direct apply link"""
 
 # code = get_jobs(agent)
 # DISPLAY.HTML(code)
+if st.button ("Generate Resume"):
+         with st.spinner("Agent Running"):
+                  code=main_agent(agent,user_info)
+                  st.html(code , width="Stretch",
+                  unsafe_allow_javascript=True)
+                  st.divider() #to give horizontal div
+                  job_code=get_jobs(agent,location,profile)
+                  st.html(job_code,width="stretch",unsafe_allow_javascript=True)
